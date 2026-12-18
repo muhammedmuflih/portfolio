@@ -36,16 +36,10 @@ const AGENT_ROSTER = [
   { name: 'Vision', color: '#34d399' },
   { name: 'Tokens', color: '#c084fc' },
   { name: 'Swarm', color: '#facc15' },
-  { name: 'Layout', color: '#60a5fa' },
-  { name: 'Tailwind', color: '#2dd4bf' },
-  { name: 'React', color: '#67e8f9' },
-  { name: 'Lighting', color: '#fb923c' },
-  { name: 'Canvas', color: '#818cf8' },
-  { name: 'Polish', color: '#4ade80' },
 ];
 
 const TOTAL_LAYERS = 64;
-const TICK_MS = 650; // Smooth, user-friendly medium speed
+const TICK_MS = 400;
 
 const SELECTOR =
   'header a, header button, main h1, main h2, main h3, main p, main blockquote, main a, main button, main img';
@@ -124,6 +118,7 @@ export const SwarmReplayOverlay: React.FC<SwarmReplayOverlayProps> = ({
 
     setBuiltLayers(0);
     setCompleted(false);
+    setAgentCount(0);
     setAgents(initAgents());
 
     let layers = 0;
@@ -190,8 +185,8 @@ export const SwarmReplayOverlay: React.FC<SwarmReplayOverlayProps> = ({
         })
       );
 
-      // Calm medium pace: ~12 beats (~8 seconds) to reach 64 / 64 cleanly
-      layers = Math.min(TOTAL_LAYERS, layers + 5 + (tickCount % 2));
+      // Eight consistent beats complete the sequence without lingering at 63 / 64.
+      layers = Math.min(TOTAL_LAYERS, layers + 8);
       setBuiltLayers(layers);
 
       if (layers >= TOTAL_LAYERS) {
@@ -205,7 +200,7 @@ export const SwarmReplayOverlay: React.FC<SwarmReplayOverlayProps> = ({
         // Auto-dismiss smoothly after showing 100% completion — plays once, never repeats
         finishTimeout = window.setTimeout(() => {
           onClose();
-        }, 1500);
+        }, 800);
       }
     };
 

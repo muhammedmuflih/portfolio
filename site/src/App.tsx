@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { SwarmParticleCanvas } from './components/SwarmParticleCanvas';
 import { SwarmReplayOverlay } from './components/SwarmReplayOverlay';
 import { Navbar } from './components/Navbar';
@@ -10,12 +10,13 @@ import { TechLabSection } from './components/TechLabSection';
 import { ContactSection } from './components/ContactSection';
 
 const SECTION_IDS = ['home', 'about', 'projects', 'journey', 'skills', 'contact'];
-const INTRO_STORAGE_KEY = 'muflih_swarm_intro_seen_v1';
+const INTRO_STORAGE_KEY = 'muflih_swarm_intro_seen_v2';
 
 export function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [accent, setAccent] = useState<'cyan' | 'crimson'>('cyan');
   const [introActive, setIntroActive] = useState<boolean>(false);
+  const closeIntro = useCallback(() => setIntroActive(false), []);
 
   // Sync CSS accent variables to root
   useEffect(() => {
@@ -26,7 +27,7 @@ export function App() {
   useEffect(() => {
     try {
       const alreadySeen = sessionStorage.getItem(INTRO_STORAGE_KEY);
-      if (!alreadySeen) {
+      if (!alreadySeen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         sessionStorage.setItem(INTRO_STORAGE_KEY, '1');
         setIntroActive(true);
       }
@@ -85,7 +86,7 @@ export function App() {
       {/* One-Time Smooth Medium-Speed Swarm Build Intro */}
       <SwarmReplayOverlay
         active={introActive}
-        onClose={() => setIntroActive(false)}
+        onClose={closeIntro}
       />
     </div>
   );
