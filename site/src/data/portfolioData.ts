@@ -16,8 +16,9 @@ export interface ProjectItem {
   featured?: boolean;
   githubUrl?: string;
   liveUrl?: string;
+  demoUrl?: string;
   visibility?: string;
-  visualType: 'evoque' | 'voice-ai' | 'phishing' | 'currency-cnn' | 'voice-bi';
+  visualType: 'evoque' | 'voice-ai' | 'phishing' | 'currency-cnn' | 'voice-bi' | 'stemvault' | 'video-source' | 'transcriber';
   caseStudy: {
     overview: string;
     challenge: string;
@@ -163,6 +164,87 @@ export const PROJECTS: ProjectItem[] = [
         'Inventory-aware cash-on-delivery checkout flow',
         '3-tier RBAC governance (Customer / Admin / Super Admin)',
         'Live storefront and separate admin tools',
+      ],
+    },
+  },
+  {
+    id: 'stemvault',
+    year: '2026',
+    category: 'AI & GENERATIVE AI',
+    title: 'StemVault AI',
+    subtitle: 'LOCAL VOCAL & INSTRUMENTAL SEPARATION',
+    description:
+      'A React and Django application that separates vocals and instrumentals with Demucs. The local interface shows job progress, synchronized playback, and WAV downloads.',
+    tech: ['React', 'Django', 'Python', 'Demucs', 'PyTorch', 'FFmpeg', 'yt-dlp'],
+    githubUrl: 'https://github.com/muhammedmuflih/stemvault-ai',
+    demoUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7539137018488832000/',
+    visualType: 'stemvault',
+    caseStudy: {
+      overview: 'StemVault AI separates an authorized audio source into vocals and accompaniment for side-by-side listening.',
+      challenge: 'Keep users informed during a processing job and let them compare the original and separated tracks.',
+      architecture: [
+        'React frontend submits a job to a Django REST API.',
+        'A background worker prepares audio with yt-dlp and FFmpeg, then runs Demucs with PyTorch.',
+        'The interface displays progress, synchronized previews, and WAV downloads.',
+      ],
+      impact: [
+        'Local vocal and instrumental separation workflow',
+        'Synchronized comparison and WAV downloads',
+        'Demonstration video and public source repository',
+      ],
+    },
+  },
+  {
+    id: 'video-source-finder',
+    year: '2026',
+    category: 'DEEP LEARNING & CV',
+    title: 'AI Video Source Finder',
+    subtitle: 'VIDEO CLUES & CANDIDATE SOURCE REVIEW',
+    description:
+      'A React and Django prototype that samples uploaded video frames, extracts OCR and perceptual-hash clues, and presents candidate links for human review.',
+    tech: ['React', 'Django REST', 'Python', 'OpenCV', 'OCR', 'Perceptual Hashing'],
+    githubUrl: 'https://github.com/muhammedmuflih/ai-video-source-finder',
+    demoUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7521851055903633408/',
+    visualType: 'video-source',
+    caseStudy: {
+      overview: 'The prototype helps a reviewer investigate possible sources of a video clip.',
+      challenge: 'Turn an uploaded clip into useful search clues without claiming to identify every original source.',
+      architecture: [
+        'React upload interface connects to a Django REST API.',
+        'The backend validates uploads and samples frames with OpenCV.',
+        'OCR and perceptual hashes support candidate searches where configured; a person checks the results.',
+      ],
+      impact: [
+        'Candidate links for manual review',
+        'Genuine LinkedIn demonstration video',
+        'Public source and setup instructions',
+      ],
+    },
+  },
+  {
+    id: 'youtube-transcriber',
+    year: '2025',
+    category: 'NLP & ANALYTICS',
+    title: 'YouTube Video Transcriber',
+    subtitle: 'LOCAL WHISPER TRANSCRIPTION WORKFLOW',
+    description:
+      'A local Flask application that transcribes a YouTube video with Whisper, reports job progress, and offers TXT, MP3, and MP4 downloads.',
+    tech: ['Python', 'Flask', 'Whisper', 'yt-dlp', 'FFmpeg', 'JavaScript'],
+    githubUrl: 'https://github.com/muhammedmuflih/YouTube-Video-Transcriber',
+    demoUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7374080448521543680/',
+    visualType: 'transcriber',
+    caseStudy: {
+      overview: 'The local application turns an authorized YouTube URL into a transcript and processed media files.',
+      challenge: 'Show useful progress during longer transcription jobs and make each output easy to download.',
+      architecture: [
+        'Flask starts a background job and exposes progress and download endpoints.',
+        'yt-dlp obtains the media and FFmpeg prepares the audio.',
+        'Whisper transcribes audio chunks; the interface offers TXT, MP3, and MP4 downloads.',
+      ],
+      impact: [
+        'Locally tested transcription and downloads',
+        'Genuine LinkedIn walkthrough',
+        'No live hosting claim',
       ],
     },
   },

@@ -3,6 +3,48 @@ import { ShieldCheck, Mic, Cpu, BarChart3, ShoppingBag, Lock, Activity, CheckCir
 import { ProjectItem } from '../data/portfolioData';
 
 export const ProjectVisual: React.FC<{ type: ProjectItem['visualType'] }> = ({ type }) => {
+  if (type === 'stemvault' || type === 'video-source' || type === 'transcriber') {
+    const diagrams = {
+      stemvault: {
+        eyebrow: 'STEMVAULT AI · LOCAL DEMO',
+        title: 'Separate. Compare. Listen.',
+        steps: ['AUDIO SOURCE', 'DEMUCS', 'VOCALS + INSTRUMENTAL'],
+        detail: 'React → Django → FFmpeg → PyTorch',
+        color: 'from-violet-500/20',
+      },
+      'video-source': {
+        eyebrow: 'AI VIDEO SOURCE FINDER · PROTOTYPE',
+        title: 'From frames to candidate links.',
+        steps: ['UPLOAD CLIP', 'OCR + FRAME HASH', 'HUMAN REVIEW'],
+        detail: 'React → Django REST → OpenCV',
+        color: 'from-cyan-500/20',
+      },
+      transcriber: {
+        eyebrow: 'YOUTUBE VIDEO TRANSCRIBER · LOCAL DEMO',
+        title: 'Transcript and media downloads.',
+        steps: ['YOUTUBE URL', 'WHISPER', 'TXT · MP3 · MP4'],
+        detail: 'Flask → yt-dlp → FFmpeg → Whisper',
+        color: 'from-rose-500/20',
+      },
+    }[type];
+    return (
+      <div className={`relative flex h-full flex-col justify-between overflow-hidden bg-gradient-to-br ${diagrams.color} via-[#0a1020] to-[#05060a] px-5 pb-5 pt-14 sm:px-7 sm:pb-6 sm:pt-16`}>
+        <div className="font-mono text-[10px] tracking-widest text-white/50">{diagrams.eyebrow}</div>
+        <div>
+          <h4 className="font-editorial text-2xl font-bold text-white sm:text-3xl">{diagrams.title}</h4>
+          <div className="mt-5 grid grid-cols-3 gap-2">
+            {diagrams.steps.map((step, index) => (
+              <div key={step} className="rounded-xl border border-white/15 bg-white/[0.05] p-2.5 text-center font-mono text-[9px] text-white/80 sm:p-3 sm:text-[10px]">
+                <span className="mb-1 block text-cyan-300">0{index + 1}</span>
+                {step}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="font-mono text-[10px] text-white/45">{diagrams.detail}</div>
+      </div>
+    );
+  }
   if (type === 'evoque') {
     return (
       <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#0e1525] via-[#090d16] to-[#05060a] px-5 pb-5 pt-14 sm:px-7 sm:pb-6 sm:pt-16">

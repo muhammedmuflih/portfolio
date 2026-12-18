@@ -188,7 +188,7 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-white/[0.08] pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-4">
                   <button
                     onClick={() => setActiveCaseStudy(project)}
                     className="group/btn inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-white transition hover:opacity-85"
@@ -197,7 +197,8 @@ export const ProjectsSection: React.FC = () => {
                     <ArrowRight className="accent-text h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1" />
                   </button>
 
-                  {project.liveUrl ? (
+                  <div className="flex flex-wrap items-center gap-2">
+                  {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
@@ -206,7 +207,13 @@ export const ProjectsSection: React.FC = () => {
                     >
                       LIVE SITE <ExternalLink className="h-2.5 w-2.5" />
                     </a>
-                  ) : project.githubUrl ? (
+                  )}
+                  {project.demoUrl && (
+                    <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 font-mono text-[10px] text-cyan-200 transition hover:border-cyan-400/60">
+                      WATCH DEMO <ExternalLink className="h-2.5 w-2.5" />
+                    </a>
+                  )}
+                  {project.githubUrl && (
                     <a
                       href={project.githubUrl}
                       target="_blank"
@@ -217,11 +224,13 @@ export const ProjectsSection: React.FC = () => {
                       GITHUB
                       <ExternalLink className="h-2.5 w-2.5" />
                     </a>
-                  ) : (
+                  )}
+                  {!project.liveUrl && !project.demoUrl && !project.githubUrl && (
                     <span className="font-mono text-[10px] text-white/45">
                       {project.visibility}
                     </span>
                   )}
+                  </div>
                 </div>
               </div>
             </motion.article>
@@ -337,6 +346,11 @@ export const ProjectsSection: React.FC = () => {
                       className="inline-flex items-center gap-2 rounded-full bg-cyan-200 px-4 py-2 font-mono text-xs font-semibold text-[#050507] transition hover:bg-cyan-100"
                     >
                       LIVE SITE <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  {activeCaseStudy.demoUrl && (
+                    <a href={activeCaseStudy.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-cyan-200 px-4 py-2 font-mono text-xs font-semibold text-[#050507] transition hover:bg-cyan-100">
+                      WATCH DEMO <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   )}
                   {activeCaseStudy.githubUrl && (
