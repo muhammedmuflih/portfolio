@@ -68,12 +68,10 @@ export interface TechNode {
 }
 
 export const PROFILE = {
-  brand: 'muflih',
-  brandTag: 'AI',
+  brand: 'Muflih',
   firstName: 'MUFLIH',
   lastName: 'A.',
   displayLine1: 'MUFLIH',
-  displayLine2: 'CODES.',
   role: 'Junior Full-Stack Developer & AI Integration Developer from Kerala, India.',
   tagline: 'Crafting intelligent systems and clean code in every product.',
   email: 'muflih20298@gmail.com',

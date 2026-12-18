@@ -50,7 +50,7 @@ export const AboutSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AboutTab>('story');
 
   return (
-    <section id="about" className="relative py-24 sm:py-32">
+    <section id="about" className="relative overflow-x-clip py-24 sm:py-32">
       {/* Subtle section ambient glow */}
       <div
         aria-hidden="true"

@@ -15,7 +15,7 @@ export const TechLabSection: React.FC = () => {
   const [hoveredNode, setHoveredNode] = useState<TechNode | null>(null);
 
   return (
-    <section id="skills" className="relative py-24 sm:py-32">
+    <section id="skills" className="relative overflow-x-clip py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header matching Video 2 */}
         <motion.div

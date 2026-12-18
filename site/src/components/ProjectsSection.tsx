@@ -25,7 +25,7 @@ export const ProjectsSection: React.FC = () => {
   const gridProjects = flagship ? filtered.slice(1) : filtered;
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32">
+    <section id="projects" className="relative overflow-x-clip py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header + Filter Bar matching Video 2 */}
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">

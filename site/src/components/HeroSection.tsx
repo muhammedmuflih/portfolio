@@ -46,10 +46,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ accent }) => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="z-10 lg:col-span-7"
+          className="z-10 min-w-0 text-center lg:col-span-7 lg:text-left"
         >
           {/* Status badge */}
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 backdrop-blur-md">
+          <div className="mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-left backdrop-blur-md">
             <span className="relative flex h-2 w-2">
               <span className="accent-bg absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
               <span className="accent-bg relative inline-flex h-2 w-2 rounded-full" />
@@ -59,16 +59,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ accent }) => {
             </span>
           </div>
 
-          {/* Stacked giant condensed headline */}
-          <h1 className="font-editorial text-6xl font-extrabold uppercase leading-[0.9] tracking-tight text-white sm:text-7xl lg:text-[6.2rem]">
-            <span className="block">{PROFILE.displayLine1}</span>
-            <span className="block text-white/95">
-              CODES<span className="accent-text">.</span>
-            </span>
+          {/* Name only; scale with the viewport so no letters are clipped on phones. */}
+          <h1 className="font-editorial w-full text-[clamp(2.6rem,12vw,6.2rem)] font-extrabold uppercase leading-none tracking-tight text-white">
+            {PROFILE.displayLine1}
           </h1>
 
           {/* Subtitle & tagline */}
-          <div className="mt-6 max-w-xl space-y-2">
+          <div className="mx-auto mt-6 max-w-xl space-y-2 lg:mx-0">
             <p className="text-lg font-medium text-white/90 sm:text-xl">
               {PROFILE.role}
             </p>
@@ -78,7 +75,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ accent }) => {
           </div>
 
           {/* 3 Signature Action Buttons matching Video 2 */}
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
             <a
               href="#projects"
               className="group inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 font-mono text-xs font-semibold tracking-wider text-[#050507] transition hover:scale-[1.02] hover:bg-white/90"
@@ -104,7 +101,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ accent }) => {
           </div>
 
           {/* Subtle Resume + Metrics Strip */}
-          <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/[0.08] pt-6">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-6 border-t border-white/[0.08] pt-6 lg:justify-start">
             <div>
               <p className="font-editorial text-2xl font-bold text-white">5+</p>
               <p className="font-mono text-[10px] tracking-widest text-white/45">

@@ -8,7 +8,7 @@ export const JourneySection: React.FC = () => {
   const current = JOURNEY_STAGES[selectedIndex];
 
   return (
-    <section id="journey" className="relative py-24 sm:py-32">
+    <section id="journey" className="relative overflow-x-clip py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header */}
         <motion.div
@@ -166,7 +166,7 @@ export const JourneySection: React.FC = () => {
                 <Award className="accent-text h-3.5 w-3.5" />
                 <span>CREDENTIALS &amp; RECOGNITION</span>
               </div>
-              <h3 className="font-editorial text-2xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
+              <h3 className="font-editorial text-xl font-extrabold uppercase leading-tight text-white sm:text-3xl">
                 THE WORK.
                 <br />
                 THE <span className="accent-text">CREDENTIALS.</span>

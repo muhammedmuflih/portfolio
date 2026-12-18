@@ -33,9 +33,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           <span className="font-mono text-sm font-semibold tracking-tight text-white">
             {PROFILE.brand}
           </span>
-          <span className="rounded border border-white/15 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] font-medium tracking-wider text-white/70">
-            {PROFILE.brandTag}
-          </span>
         </a>
 
         {/* Center floating glass pill navigation */}
