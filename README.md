@@ -1,9 +1,25 @@
 # Muflih A · Developer portfolio
 
-A static portfolio and web résumé showcasing selected full-stack and AI integration projects, internship experience, and professional credentials.
+The source for my portfolio is in `site/`. The repository root contains the compiled files served by GitHub Pages at [muhammedmuflih.github.io/portfolio](https://muhammedmuflih.github.io/portfolio/).
 
-Open index.html in a browser or run `python -m http.server 8000` from the project root. This site uses plain HTML, CSS, and JavaScript and has no build step.
+## Run locally
+
+```bash
+cd site
+npm ci
+npm run dev
+```
+
+## Build
+
+```bash
+cd site
+npm ci
+npm run build
+```
+
+The Vite base path is `/portfolio/` because this is a project page. After a successful build, copy the contents of `site/dist/` to the repository root before publishing. Keep `.nojekyll` in the root. The included PDF résumé is also served from the root.
 
 [EVOQUE storefront](https://evoque.logicaimuflih.workers.dev/#products) · [GitHub](https://github.com/muhammedmuflih) · [LinkedIn](https://www.linkedin.com/in/muflih-a-b27644351/)
 
-The repository contains the portfolio site. Project source is available only through the public repositories linked on the site. The Manrope font license is in assets/manrope-ofl.txt.
+EVOQUE is a private repository; the portfolio links to its public storefront. Other project code links are shown only where a corresponding public repository was confirmed.
