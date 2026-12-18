@@ -110,7 +110,7 @@ export const AboutSection: React.FC = () => {
               {/* Anime Developer Avatar — Full Uncropped Portrait */}
               <div className="relative flex items-center justify-center overflow-hidden bg-[#050507] pt-11 pb-2">
                 <img
-                  src="/muflih-anime.jpg"
+                  src={`${import.meta.env.BASE_URL}muflih-anime.jpg`}
                   alt="Muflih A — Anime Developer Avatar"
                   className="mx-auto max-h-[440px] w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                 />

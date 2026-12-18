@@ -160,7 +160,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ accent }) => {
               {/* Stylized dark anime portrait — full uncropped frame */}
               <div className="relative bg-[#050507] pt-10">
                 <img
-                  src="/muflih-anime.jpg"
+                  src={`${import.meta.env.BASE_URL}muflih-anime.jpg`}
                   alt="Muflih A — Stylized Anime Developer Avatar"
                   className="relative z-10 mx-auto max-h-[470px] w-full object-contain"
                 />
