@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muhammedmuflih.github.io/portfolio/sitemap.xml
