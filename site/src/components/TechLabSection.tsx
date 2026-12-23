@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { TECH_CONSTELLATION, TechCategory, TechNode } from '../data/portfolioData';
+import { TechLogo } from './TechLogo';
 
 const TECH_CATEGORIES: TechCategory[] = [
   'ALL TECHNOLOGIES',
@@ -141,12 +142,7 @@ export const TechLabSection: React.FC = () => {
                   }}
                   className="flex h-14 w-14 items-center justify-center rounded-2xl border bg-[#0c0e16]/90 backdrop-blur-md transition-transform duration-300 group-hover:scale-110"
                 >
-                  <span
-                    style={{ color: node.color }}
-                    className="font-mono text-sm font-bold tracking-tight"
-                  >
-                    {node.short}
-                  </span>
+                  <TechLogo node={node} />
                 </div>
                 <span
                   className={`whitespace-nowrap font-mono text-[10px] tracking-wider transition-colors ${
@@ -175,7 +171,7 @@ export const TechLabSection: React.FC = () => {
                 style={{ color: node.color, borderColor: `${node.color}40` }}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border bg-black/50 font-mono text-xs font-bold"
               >
-                {node.short}
+                <TechLogo node={node} compact />
               </span>
               <span className="truncate font-mono text-xs text-white/85">{node.name}</span>
             </button>
