@@ -30,8 +30,7 @@ export const ProjectsSection: React.FC = () => {
         {/* Header + Filter Bar matching Video 2 */}
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: [0.65, 1], y: [20, 0] }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.6 }}
           >
@@ -45,7 +44,7 @@ export const ProjectsSection: React.FC = () => {
               PROJECTS
             </h2>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/55 sm:text-base">
-              Real-world full-stack platforms, multilingual generative AI pipelines, real-time ML security engines, and deep learning computer vision systems.
+              Explore my work in e-commerce, audio processing and computer vision. Each case study explains the problem, the tools I used and how the solution works.
             </p>
           </motion.div>
 
@@ -75,8 +74,7 @@ export const ProjectsSection: React.FC = () => {
         {flagship && (
           <motion.article
             layout
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: [0.65, 1], y: [24, 0] }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.6 }}
             className="group mt-12 overflow-hidden rounded-3xl border border-white/10 bg-[#0b0d14]/95 transition hover:border-white/25"
@@ -128,6 +126,16 @@ export const ProjectsSection: React.FC = () => {
                   <ArrowRight className="accent-text h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
                 </button>
 
+                {flagship.liveUrl && (
+                  <a
+                    href={flagship.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="accent-text inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider hover:underline"
+                  >
+                    VISIT EVOQUE <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
                 {flagship.visibility && (
                   <span className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] tracking-wider text-white/70">
                     {flagship.visibility}
@@ -144,8 +152,7 @@ export const ProjectsSection: React.FC = () => {
             <motion.article
               layout
               key={project.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: [0.65, 1], y: [24, 0] }}
               viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.55, delay: idx * 0.06 }}
               className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b0d14]/95 transition duration-300 hover:-translate-y-1 hover:border-white/25"

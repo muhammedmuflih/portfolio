@@ -20,8 +20,7 @@ export const TechLabSection: React.FC = () => {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header matching Video 2 */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: [0.65, 1], y: [20, 0] }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.6 }}
         >

@@ -12,8 +12,7 @@ export const JourneySection: React.FC = () => {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: [0.65, 1], y: [20, 0] }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.6 }}
         >
@@ -80,7 +79,7 @@ export const JourneySection: React.FC = () => {
           {/* Right Column: Live Animated Dossier Panel */}
           <div className="lg:col-span-7">
             <div className="sticky top-24 min-h-[470px] overflow-hidden rounded-3xl border border-white/12 bg-[#0a0c12]/95 p-6 shadow-2xl sm:p-8">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={current.stage}
                   initial={{ opacity: 0, y: 14 }}

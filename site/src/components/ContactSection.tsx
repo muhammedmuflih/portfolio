@@ -63,8 +63,7 @@ export const ContactSection: React.FC = () => {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Section Header matching Video 2 */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: [0.65, 1], y: [20, 0] }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.6 }}
         >
@@ -84,8 +83,7 @@ export const ContactSection: React.FC = () => {
         <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-12">
           {/* Left: Direct Channel Card */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: [0.65, 1], y: [20, 0] }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.55 }}
             className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0a0c12]/95 p-6 sm:p-8 lg:col-span-5"
@@ -202,8 +200,7 @@ export const ContactSection: React.FC = () => {
 
           {/* Right: Terminal Console Form matching Video 2 */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: [0.65, 1], y: [20, 0] }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.55, delay: 0.08 }}
             className="overflow-hidden rounded-3xl border border-white/10 bg-[#0a0c12]/95 lg:col-span-7"

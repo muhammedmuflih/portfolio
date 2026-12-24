@@ -61,8 +61,7 @@ export const AboutSection: React.FC = () => {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Top Eyebrow, Heading & Live Role Pill */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: [0.65, 1], y: [20, 0] }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.6 }}
           className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end"
@@ -89,8 +88,7 @@ export const AboutSection: React.FC = () => {
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           {/* Left Architectural Dossier Card */}
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            whileInView={{ opacity: [0.65, 1], x: [-24, 0] }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.65 }}
             className="lg:col-span-5"
@@ -112,6 +110,9 @@ export const AboutSection: React.FC = () => {
                 <img
                   src={`${import.meta.env.BASE_URL}muflih-anime.jpg`}
                   alt="Muflih A — Anime Developer Avatar"
+                  width={864}
+                  height={1152}
+                  loading="lazy"
                   className="mx-auto max-h-[440px] w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#08090e] to-transparent" />
@@ -201,8 +202,7 @@ export const AboutSection: React.FC = () => {
 
           {/* Right Editorial Quote + Interactive Tabs + 3 Upgraded Pillar Cards */}
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            whileInView={{ opacity: [0.65, 1], x: [24, 0] }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.65 }}
             className="space-y-7 lg:col-span-7"
@@ -252,7 +252,7 @@ export const AboutSection: React.FC = () => {
               </div>
 
               <div className="mt-5 min-h-[168px]">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   {activeTab === 'story' && (
                     <motion.div
                       key="story"
@@ -377,8 +377,7 @@ export const AboutSection: React.FC = () => {
 
         {/* Full-Width 4-Step End-to-End Engineering Pipeline Bar */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: [0.65, 1], y: [20, 0] }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.6 }}
           className="mt-10 rounded-3xl border border-white/10 bg-[#090b11]/90 p-5 sm:p-6"

@@ -73,7 +73,7 @@ export const PROFILE = {
   lastName: 'A.',
   displayLine1: 'MUFLIH',
   role: 'Junior Full-Stack Developer & AI Integration Developer from Kerala, India.',
-  tagline: 'Crafting intelligent systems and clean code in every product.',
+  tagline: 'I build web apps and AI tools with Python, Django, React and Next.js.',
   email: 'muflih20298@gmail.com',
   phone: '+91 90720 20298',
   whatsappNumber: '919072020298',
@@ -96,8 +96,8 @@ export const PROFILE = {
     after: ' in every line of code.',
   },
   aboutParagraphs: [
-    'I am a Junior Full-Stack Developer and AI Integration Developer from Malappuram, Kerala, pursuing a Bachelor of Computer Applications (BCA). I have completed a Diploma in Artificial Intelligence & Data Science at Learn Logic AI.',
-    'My work combines full-stack web development and applied AI. EVOQUE uses Next.js, Django REST Framework and PostgreSQL; other projects explore speech interfaces, video processing and email classification.',
+    'I’m Muflih A, a junior full-stack developer from Malappuram, Kerala. I’m pursuing a Bachelor of Computer Applications (BCA) and hold a Diploma in Artificial Intelligence & Data Science from Learn Logic AI.',
+    'I built EVOQUE to bring product browsing, inventory and order management together in one store. For StemVault AI, I used React, Django and Demucs to let listeners separate vocals from a song and compare the tracks in sync.',
     'During my AI/ML internship at Tinos Software and Security Solutions LLP, I contributed to Flask APIs for a voice-driven analytics dashboard and worked with data visualizations.',
   ],
   pillars: [

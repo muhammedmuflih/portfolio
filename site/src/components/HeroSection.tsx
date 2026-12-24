@@ -43,7 +43,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ accent }) => {
       <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
         {/* Left Copy */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="z-10 min-w-0 text-center lg:col-span-7 lg:text-left"
@@ -137,7 +137,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ accent }) => {
 
         {/* Right Anime Portrait Showcase (matching Video 2 aesthetic) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
+          initial={{ scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="relative flex justify-center lg:col-span-5 lg:justify-end"
@@ -159,7 +159,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ accent }) => {
                 <img
                   src={`${import.meta.env.BASE_URL}muflih-anime.jpg`}
                   alt="Muflih A — Stylized Anime Developer Avatar"
-                  className="relative z-10 mx-auto max-h-[470px] w-full object-contain"
+                  width={864}
+                  height={1152}
+                  fetchPriority="high"
+                  className="relative z-10 mx-auto h-auto max-h-[470px] w-full object-contain"
                 />
                 {/* Soft bottom vignette */}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#050507] to-transparent" />
